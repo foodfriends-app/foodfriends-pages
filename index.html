@@ -73,6 +73,21 @@
         document.querySelector('.hints').style.display = 'none';
         history.replaceState(null, '', location.pathname);
       }
+
+      // Sur ordinateur, « Ouvrir FoodFriends » n'ouvre rien : on cache le bouton et on dit
+      // de continuer sur le téléphone (iPad récent = « Mac » tactile, compté comme mobile)
+      var mobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && /Mac/i.test(navigator.platform));
+      if (!mobile) {
+        var en2 = (navigator.language || '').toLowerCase().indexOf('en') === 0;
+        var expired = !!(h.get('error') || h.get('error_code'));
+        document.querySelector('.card .btn').style.display = 'none';
+        document.querySelector('.hints').style.display = 'none';
+        document.querySelector('.card p').textContent = expired
+          ? (en2 ? 'It has expired or was already used. Request a new one from the FoodFriends app on your phone.'
+                 : "Il a expiré ou a déjà servi. Redemande un nouveau lien depuis l'appli FoodFriends sur ton téléphone.")
+          : (en2 ? 'Your email address is verified. You can close this page and continue in the FoodFriends app on your phone.'
+                 : "Ton adresse email a bien été vérifiée. Tu peux fermer cette page et continuer dans l'appli FoodFriends sur ton téléphone.");
+      }
     })();
   </script>
 </body>
